@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Poonam Ayurveda & Yogshala — Design System
+   Earthy, calm Ayurvedic palette. All colors HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 40 33% 97%;          /* warm beige */
+    --foreground: 90 12% 16%;          /* deep forest ink */
+
+    --card: 40 40% 99%;
+    --card-foreground: 90 12% 16%;
+
+    --popover: 40 40% 99%;
+    --popover-foreground: 90 12% 16%;
+
+    /* Sage green primary */
+    --primary: 96 22% 32%;
+    --primary-foreground: 40 33% 97%;
+    --primary-glow: 96 28% 48%;
+
+    /* Warm sand secondary */
+    --secondary: 36 35% 90%;
+    --secondary-foreground: 90 15% 20%;
+
+    --muted: 38 25% 92%;
+    --muted-foreground: 90 8% 38%;
+
+    /* Gold accent */
+    --accent: 40 55% 55%;
+    --accent-foreground: 40 40% 99%;
+    --accent-soft: 40 60% 92%;
+
+    --destructive: 12 70% 48%;
+    --destructive-foreground: 40 33% 97%;
+
+    --border: 38 22% 86%;
+    --input: 38 22% 86%;
+    --ring: 96 22% 32%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(40 35% 96% / 0.85), hsl(96 22% 32% / 0.4));
+    --gradient-warm: linear-gradient(135deg, hsl(40 60% 92%), hsl(36 35% 88%));
+    --gradient-sage: linear-gradient(160deg, hsl(96 22% 32%), hsl(96 28% 22%));
+    --gradient-gold: linear-gradient(135deg, hsl(40 65% 60%), hsl(36 55% 45%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -8px hsl(96 22% 32% / 0.15);
+    --shadow-elegant: 0 20px 50px -20px hsl(96 22% 22% / 0.25);
+    --shadow-gold: 0 10px 40px -12px hsl(40 55% 45% / 0.35);
+
+    /* Glass */
+    --glass-bg: hsl(40 33% 97% / 0.7);
+    --glass-border: hsl(40 33% 97% / 0.4);
+
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 40 33% 97%;
+    --sidebar-foreground: 90 12% 16%;
+    --sidebar-primary: 96 22% 32%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 36 35% 90%;
+    --sidebar-accent-foreground: 90 12% 16%;
+    --sidebar-border: 38 22% 86%;
+    --sidebar-ring: 96 22% 32%;
+  }
+
+  .dark {
+    --background: 90 14% 9%;
+    --foreground: 40 30% 94%;
+
+    --card: 90 14% 12%;
+    --card-foreground: 40 30% 94%;
+
+    --popover: 90 14% 12%;
+    --popover-foreground: 40 30% 94%;
+
+    --primary: 96 32% 62%;
+    --primary-foreground: 40 30% 94%;
+    --primary-glow: 96 38% 72%;
+
+    --secondary: 90 10% 18%;
+    --secondary-foreground: 40 30% 94%;
+
+    --muted: 90 10% 16%;
+    --muted-foreground: 40 18% 75%;
+
+    --accent: 42 75% 65%;
+    --accent-foreground: 90 14% 9%;
+    --accent-soft: 42 35% 22%;
+
+    --destructive: 12 60% 45%;
+    --destructive-foreground: 40 30% 94%;
+
+    --border: 90 10% 20%;
+    --input: 90 10% 20%;
+    --ring: 96 28% 55%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(90 14% 9% / 0.85), hsl(96 28% 25% / 0.6));
+    --gradient-warm: linear-gradient(135deg, hsl(90 14% 14%), hsl(90 10% 18%));
+    --gradient-sage: linear-gradient(160deg, hsl(96 28% 25%), hsl(96 28% 15%));
+    --gradient-gold: linear-gradient(135deg, hsl(40 65% 55%), hsl(36 55% 40%));
+
+    --glass-bg: hsl(90 14% 12% / 0.7);
+    --glass-border: hsl(40 30% 94% / 0.1);
+
+    --shadow-soft: 0 4px 20px -8px hsl(0 0% 0% / 0.4);
+    --shadow-elegant: 0 20px 50px -20px hsl(0 0% 0% / 0.5);
+    --shadow-gold: 0 10px 40px -12px hsl(40 60% 40% / 0.3);
+
+    --sidebar-background: 90 14% 9%;
+    --sidebar-foreground: 40 30% 94%;
+    --sidebar-primary: 96 32% 62%;
+    --sidebar-primary-foreground: 90 14% 9%;
+    --sidebar-accent: 90 10% 16%;
+    --sidebar-accent-foreground: 40 30% 94%;
+    --sidebar-border: 90 10% 20%;
+    --sidebar-ring: 96 32% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .container-section {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gold-divider {
+    @apply mx-auto h-px w-16 bg-gradient-to-r from-transparent via-accent to-transparent;
+  }
+}
